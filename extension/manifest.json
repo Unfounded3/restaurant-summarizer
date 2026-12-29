@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "ReviewFinder",
-  "version": "1.0",
-  "description": "Aggregates reviews from Yelp, Reddit, and more.",
+  "version": "2.0",
+  "description": "Compare nearby restaurant reviews side-by-side with AI summaries.",
   "permissions": ["activeTab", "scripting", "storage", "geolocation"],
+  "host_permissions": ["http://localhost:3000/*"],
   "icons": {
     "16": "icon.png",
     "48": "icon.png",
@@ -11,15 +12,10 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_icon": "icon.png"
+    "default_icon": "icon.png",
+    "default_title": "ReviewFinder"
   },
   "background": {
     "service_worker": "background.js"
-  },
-  "content_scripts": [
-    {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"]
-    }
-  ]
+  }
 }
